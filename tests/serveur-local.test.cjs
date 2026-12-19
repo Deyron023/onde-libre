@@ -1,0 +1,22 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const {once}=require('node:events');
+const creer=require('../serveur-local.cjs');
+test('La version locale sert le jeu, ses ressources et le catalogue et garde le profil invite',async t=>{
+  const srv=creer();
+  srv.listen(0,'127.0.0.1');
+  await once(srv,'listening');
+  t.after(()=>new Promise(r=>srv.close(r)));
+  const base='http://127.0.0.1:'+srv.address().port;
+  const r=await fetch(base);
+  assert.equal(r.status,200);
+  const html=await r.text();
+  assert.match(html,/ONDE <i>LIBRE/);
+  const refs=[...html.matchAll(/(?:src|href)="([^"]+)"/g)].map(m=>m[1]);
+  assert.ok(refs.length>10);
+  for(const name of refs)assert.equal((await fetch(base+'/'+name)).status,200,name);
+  assert.equal((await fetch(base+'/explorateur-des-sonos.html')).status,200);
+  assert.deepEqual(await (await fetch(base+'/progression.php')).json(),{profil:null});
+  assert.deepEqual(await (await fetch(base+'/acces.php')).json(),{autorise:false});
+  assert.equal((await fetch(base+'/autorisation.exemple.php')).status,404);
+});
