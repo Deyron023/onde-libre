@@ -1,0 +1,68 @@
+/* Édition de test · commandes d'avance rapide */
+:is(#tour,header) .a-open{
+  padding:8px 13px;border-radius:10px;background:#ffcd7c14;border:1px solid #ffcd7c66;
+  color:#ffcd7c;font-weight:750;font-size:13px;letter-spacing:.3px;white-space:nowrap
+}
+:is(#tour,header) .a-open:hover{background:#ffcd7c;color:#161220}
+.perform .personal{opacity:1}
+#panel:has(.a-body){width:min(580px,94vw);background:linear-gradient(148deg,#251f32,#181728 55%);border-color:#fbc57045}
+#panel:has(.a-body) .head{padding:18px 22px 10px}
+#panel:has(.a-body) #kicker{color:#ffce85}
+#panel:has(.a-body) #content{padding:0 22px 17px}
+.a-body{display:grid;gap:11px;color:var(--pale)}
+.a-label{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.a-label b{color:var(--pale)}
+.a-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.a-body .a-btn{text-align:left;display:flex;justify-content:space-between;padding:12px 14px;gap:6px;background:#ffffff05;border:1px solid #ffffff20}
+.a-btn b{font-size:14px;display:block;font-weight:650}
+.a-body small,.a-body .a-note,.a-body .a-help,.a-body .a-retour span{
+  display:block;font-size:12px;color:#c5c0d0;letter-spacing:0;font-weight:400;text-transform:none;line-height:1.35
+}
+.a-body small{margin-top:3px}
+.a-body i{font-style:normal;color:var(--mint);font-size:17px}
+.a-body .a-btn:hover:not(:disabled){background:#ffffff10;border-color:#78e1be99}
+.a-body .principal{background:#ffcd82;color:#281a18;padding:14px 16px}
+.a-body .principal:hover:not(:disabled){background:#ffe0a6}
+.a-body .principal b{font-size:18px;font-weight:800;letter-spacing:-.4px}
+.a-body .principal small,.a-body .principal i{color:#50341c}
+.a-body .a-jump{display:grid;grid-template-columns:1fr 78px auto;align-items:center;gap:4px 10px;padding:12px 14px;background:#0e0e1a88;border:1px solid #ffffff12;border-radius:12px}
+.a-body .a-jump label{font-size:14px;font-weight:700}
+.a-body .a-jump label span{font-size:12px;font-weight:400;margin-left:4px;color:var(--muted)}
+.a-jump #a-num{background:#282638;color:var(--pale);border:1px solid #ffffff33;border-radius:8px;padding:7px 8px;min-width:0;width:100%;font-size:15px}
+.a-jump button{background:var(--mint);color:#18211e;font-size:13px;padding:9px 13px}
+.a-jump button:hover:not(:disabled){background:#94ffdb}
+.a-jump #a-lieu,.a-jump small{grid-column:1/-1}
+.a-jump #a-lieu{font-size:13px;font-weight:600;color:var(--mint);margin-top:3px}
+.a-body .a-retour{display:flex;align-items:center;gap:9px}
+.a-body .a-retour button{font-size:13px;border:1px solid var(--stroke);padding:8px 12px;flex-shrink:0}
+.a-body .a-note{font-size:11px;text-align:center;padding:8px 0 0;border-top:1px solid #ffffff16}
+.a-body .a-erreur:empty{display:none}
+.a-body .a-erreur{color:#ff9884;margin:0;font-size:13px}
+@media(max-width:1110px){
+  header .xp{display:none}
+  .t-perso{gap:4px}
+  :is(#tour,header) .a-open{padding:6px 9px}
+  #tour .t-menu button{padding-inline:6px}
+}
+@media(max-width:900px){
+  header .personal{gap:2px}
+  #tour .t-menu button{font-size:12px;padding-inline:4px}
+}
+@media(max-width:570px){
+  #tour .t-perso>.t-tag,#tour .t-exit span,.a-actions i,.a-jump label span,header .personal #niveau{display:none}
+  #panel:has(.a-body) #content{padding:0 12px 12px}
+  .a-body .a-jump{grid-template-columns:1fr 58px auto;padding:10px;gap:6px}
+  .a-body .a-btn{padding:10px}
+  .a-body .a-retour{flex-wrap:wrap}
+  .a-actions b{font-size:13px}
+  .a-body .a-label{font-size:12px}
+  .a-body .a-jump button{padding:8px}
+}
+.a-body .a-reset{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;border-top:1px solid #ffffff20;padding-top:12px}
+.a-body .a-reset button{font-size:14px;padding:10px 15px}
+.a-body button.a-danger{color:#ffb6a4;background:#e4553714;border:1px solid #ef88665c}
+.a-body button.a-danger:hover{color:#fff1e0;background:#a23a27}
+.a-body .a-garde{color:#10221f;background:var(--mint)}
+.a-body .a-detail{color:#d8d2e6;font-size:14px;line-height:1.55;margin:0}
+.a-body .a-detail strong{color:var(--pale)}
+

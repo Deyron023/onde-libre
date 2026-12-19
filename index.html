@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr" data-sources>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#141222">
+  <meta name="referrer" content="no-referrer">
+  <title>Onde Libre · Bêta · Remix</title>
+  <link rel="stylesheet" href="style.css?v=04">
+  <link rel="stylesheet" href="tournee.css?v=04">
+  <link rel="stylesheet" href="remix.css?v=04">
+  <link rel="stylesheet" href="admin.css?v=23">
+  <link rel="stylesheet" href="web.css?v=24">
+  <link rel="icon" href="onde.svg">
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="onde.svg" width="48" height="48" alt=""><b>ONDE <i>LIBRE</i></b></div>
+    <nav aria-label="Menu principal">
+      <button data-go="tour" class="selected">Carrière<span id="solde-rapide"></span></button>
+      <button data-go="remix"><i data-icon="radio"></i>Remix</button>
+      <button data-go="mix"><i data-icon="radio"></i>Platines</button>
+      <button data-go="musique"><i data-icon="disc"></i>FM Tribe</button>
+      <button data-go="missions"><i data-icon="flag"></i>Missions</button>
+    </nav>
+    <div class="personal"><button class="a-open" data-admin="menu" title="Avance rapide · F8" hidden>Admin</button><button id="niveau" data-go="missions"></button><button data-go="options" aria-label="Réglages et sauvegarde"><i data-icon="settings"></i></button></div>
+  </header>
+  <main>
+    <canvas id="scene" aria-label="Campement, camion et mur de son du collectif"></canvas>
+    <div class="sky"></div>
+    <div id="weather"></div>
+    <div id="sceneTags"></div>
+    <section id="mission"></section>
+    <div id="dock"></div>
+    <section id="live" hidden></section>
+  </main>
+  <section id="tour" aria-label="Carrière et collectif" hidden></section>
+  <aside class="fx-live rapide" id="mix-rapide" aria-label="Zone de mix" hidden></aside>
+  <dialog id="panel" aria-labelledby="modalName">
+    <div class="head"><div><small id="kicker"></small><h2 id="modalName"></h2></div><button data-go="close" aria-label="Fermer"><i data-icon="close"></i></button></div>
+    <div id="content"></div>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <input type="file" id="resume" accept="application/json,.json" hidden>
+  <script src="jeu.js?v=04"></script>
+  <script src="scene.js?v=22"></script>
+  <input id="fx-files" type="file" multiple accept="audio/*,.wav,.mid,.midi,.flac,.mp3,.ogg" hidden>
+  <input id="fx-folder" type="file" webkitdirectory multiple hidden>
+  <script src="midi.js?v=04"></script>
+  <script src="remix.js?v=22"></script>
+  <script src="son.js?v=22"></script>
+  <script src="carriere.js?v=21"></script>
+  <script src="mix.js?v=22"></script>
+  <script src="cloud.js?v=06"></script>
+  <script src="salon.js?v=04"></script>
+  <script src="coop.js?v=04"></script>
+  <script src="sauvegarde.js?v=23"></script>
+  <script src="profils.js?v=23"></script>
+  <script src="tournee.js?v=24"></script>
+  <script src="app.js?v=23"></script>
+</body>
+</html>
